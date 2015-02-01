@@ -9,6 +9,6 @@ package org.jaqpot.core;
  *
  * @author chung
  */
-public class ErrorReport {
+public class ErrorReport extends JaqpotCoreComponent {
     
 }
