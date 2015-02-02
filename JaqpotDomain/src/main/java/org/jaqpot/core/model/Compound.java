@@ -6,7 +6,7 @@
  * are licenced by GPL v3 as specified hereafter. Additional components may ship
  * with some other licence as will be specified therein.
  *
- * Copyright (C) 2014-2015 KinkyDesign (Charalambos Chomenides, Pantelis Sopasakis)
+ * Copyright (C) 2014-2015 KinkyDesign (Charalampos Chomenidis, Pantelis Sopasakis)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,7 +29,6 @@
  */
 package org.jaqpot.core.model;
 
-import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -38,7 +37,7 @@ import java.util.Set;
  */
 public class Compound extends JaqpotEntity {
     
-    private Set<Conformer> conformers = new HashSet<>();
+    private Set<Conformer> conformers;
 
     public Compound() {
     }
