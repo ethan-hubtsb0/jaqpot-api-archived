@@ -30,6 +30,7 @@
 package org.jaqpot.core.model;
 
 import java.util.Set;
+import org.codehaus.jackson.annotate.JsonProperty;
 import org.codehaus.jackson.map.annotate.JsonSerialize;
 
 /**
@@ -58,11 +59,13 @@ public abstract class JaqpotEntity {
     public JaqpotEntity(String id) {
         this.id = id;
     }
-            
+    
+    @JsonProperty("_id")
     public String getId() {
         return id;
     }
 
+    @JsonProperty("_id")
     public void setId(String id) {
         this.id = id;
     }
@@ -82,5 +85,5 @@ public abstract class JaqpotEntity {
     public void setOntologicalClasses(Set<String> ontologicalClasses) {
         this.ontologicalClasses = ontologicalClasses;
     }
-
+   
 }
