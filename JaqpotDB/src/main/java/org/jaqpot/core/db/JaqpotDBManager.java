@@ -5,9 +5,12 @@
  */
 package org.jaqpot.core.db;
 
+import org.jaqpot.core.db.entitymanager.JaqpotEntityManager;
 import javax.annotation.PostConstruct;
 import javax.ejb.Singleton;
 import javax.enterprise.inject.Produces;
+import javax.inject.Inject;
+import org.jaqpot.core.annotations.MongoDB;
 
 /**
  *
@@ -15,19 +18,14 @@ import javax.enterprise.inject.Produces;
  */
 @Singleton
 public class JaqpotDBManager {
-    
+
+    @Inject
+    @MongoDB
     private JaqpotEntityManager em;
-    
-    
-    @PostConstruct
-    private void init(){
-        //Get Server name from property file
-        this.em = new JaqpotEntityManager("");
-    }
-    
+
     @Produces
-    public JaqpotEntityManager getEntityManager(){
+    public JaqpotEntityManager getEntityManager() {
         return em;
     }
-    
+
 }
