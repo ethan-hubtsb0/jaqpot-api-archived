@@ -50,7 +50,7 @@ public class ConformerMetaStripper extends AbstractMetaStripper<Conformer>{
         conformer.setRepresentations(null);
         conformer.setPredictedFeatures(null);
         if (conformer.getBibtex()!=null){
-            conformer.setBibtex(new BibTeXMetaStripper(conformer.getBibtex()).stripTease());
+            conformer.setBibtex(new BibTeXMetaStripper(conformer.getBibtex()).strip());
         }
         return conformer;
     }
