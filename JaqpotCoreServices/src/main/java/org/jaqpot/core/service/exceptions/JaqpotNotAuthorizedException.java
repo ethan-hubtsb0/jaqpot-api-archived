@@ -29,27 +29,20 @@
  */
 package org.jaqpot.core.service.exceptions;
 
-import org.jaqpot.core.model.ErrorReport;
 import org.jaqpot.core.model.factory.ErrorReportFactory;
 
 /**
  *
  * @author chung
  */
-public class JaqpotNotAuthorizedException extends RuntimeException {
-
-    private final ErrorReport error;
+public class JaqpotNotAuthorizedException extends JaqpotWebException {
 
     public JaqpotNotAuthorizedException(final String message) {
-        this.error = ErrorReportFactory.unauthorized(message);
-    }
-    
-    public JaqpotNotAuthorizedException(final String message, final String code) {
-        this.error = ErrorReportFactory.unauthorized(message, code);
+        super(ErrorReportFactory.unauthorized(message));
     }
 
-    public ErrorReport getError() {
-        return error;
+    public JaqpotNotAuthorizedException(final String message, final String code) {
+        super(ErrorReportFactory.unauthorized(message, code));
     }
 
 }
