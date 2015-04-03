@@ -74,7 +74,7 @@ public class WekaMLR {
     public Response training(TrainingRequest request) {
 
         try {
-            if (request.getDataset().getDataEntry().isEmpty()) {
+            if (request.getDataset().getDataEntry().isEmpty() || request.getDataset().getDataEntry().get(0).getValues().isEmpty()) {
                 return Response.status(Response.Status.BAD_REQUEST)
                         .entity(ErrorReportFactory.badRequest("Dataset is empty", "Cannot train model on empty dataset"))
                         .build();
@@ -99,6 +99,8 @@ public class WekaMLR {
             WekaModel model = new WekaModel();
             model.setClassifier(linreg);
 
+            String pmml = PmmlUtils.createRegressionModel(features, request.getPredictionFeature(), linreg.coefficients(), "MLR");
+
             TrainingResponse response = new TrainingResponse();
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ObjectOutput out = new ObjectOutputStream(baos);
@@ -110,9 +112,8 @@ public class WekaMLR {
                     .filter(feature -> !feature.equals(request.getPredictionFeature()))
                     .collect(Collectors.toList());
             response.setIndependentFeatures(independentFeatures);
-
-            String pmml = PmmlUtils.createRegressionModel(features, request.getPredictionFeature(), linreg.coefficients(), "MLR");
             response.setPmmlModel(pmml);
+
             return Response.ok(response).build();
         } catch (Exception ex) {
             Logger.getLogger(WekaMLR.class.getName()).log(Level.SEVERE, null, ex);
@@ -125,7 +126,7 @@ public class WekaMLR {
     public Response prediction(PredictionRequest request) {
 
         try {
-            if (request.getDataset().getDataEntry().isEmpty()) {
+            if (request.getDataset().getDataEntry().isEmpty() || request.getDataset().getDataEntry().get(0).getValues().isEmpty()) {
                 return Response.status(Response.Status.BAD_REQUEST)
                         .entity(ErrorReportFactory.badRequest("Dataset is empty", "Cannot train model on empty dataset"))
                         .build();
@@ -138,11 +139,8 @@ public class WekaMLR {
             WekaModel model = (WekaModel) in.readObject();
 
             Classifier classifier = model.getClassifier();
-
             Instances data = InstanceUtils.createFromDataset(request.getDataset());
-
             List<Object> predictions = new ArrayList<>();
-
             data.stream().forEach(instance -> {
                 try {
                     double prediction = classifier.classifyInstance(instance);
