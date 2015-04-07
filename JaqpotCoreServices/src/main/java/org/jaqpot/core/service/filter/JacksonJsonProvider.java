@@ -51,8 +51,10 @@ import com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider;
 @Produces(MediaType.APPLICATION_JSON)
 public class JacksonJsonProvider extends JacksonJaxbJsonProvider {
 
+    private final ObjectMapper mapper;
+
     public JacksonJsonProvider() {
-        ObjectMapper mapper = new ObjectMapper();
+        mapper = new ObjectMapper();
         mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         mapper.setSerializationInclusion(JsonInclude.Include.NON_DEFAULT);
         mapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
