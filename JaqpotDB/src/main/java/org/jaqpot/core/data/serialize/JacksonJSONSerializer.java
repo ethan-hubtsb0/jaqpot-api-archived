@@ -108,10 +108,6 @@ public class JacksonJSONSerializer implements JSONSerializer {
         }
     }
 
-    public ObjectMapper getMapper() {
-        return mapper;
-    }
-
     @Override
     public <T> T patch(Object entity, String patchJson, Class<T> valueType) {
         try {
