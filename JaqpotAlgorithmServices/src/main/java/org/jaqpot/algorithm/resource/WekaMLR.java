@@ -62,6 +62,7 @@ import org.jaqpot.core.model.factory.ErrorReportFactory;
 import weka.classifiers.Classifier;
 import weka.classifiers.functions.LinearRegression;
 import weka.core.Attribute;
+import weka.core.Instance;
 import weka.core.Instances;
 
 /**
@@ -149,7 +150,19 @@ public class WekaMLR {
             String dependentFeature = (String) request.getAdditionalInfo();
             data.insertAttributeAt(new Attribute(dependentFeature), data.numAttributes());
             List<Map<String, Object>> predictions = new ArrayList<>();
-            data.stream().forEach(instance -> {
+//            data.stream().forEach(instance -> {
+//                try {
+//                    double prediction = classifier.classifyInstance(instance);
+//                    Map<String, Object> predictionMap = new HashMap<>();
+//                    predictionMap.put("Weka MLR prediction of " + dependentFeature, prediction);
+//                    predictions.add(predictionMap);
+//                } catch (Exception ex) {
+//                    Logger.getLogger(WekaMLR.class.getName()).log(Level.SEVERE, null, ex);
+//                }
+//            });
+
+            for (int i = 0; i < data.numInstances(); i++) {
+                Instance instance = data.instance(i);
                 try {
                     double prediction = classifier.classifyInstance(instance);
                     Map<String, Object> predictionMap = new HashMap<>();
@@ -157,8 +170,9 @@ public class WekaMLR {
                     predictions.add(predictionMap);
                 } catch (Exception ex) {
                     Logger.getLogger(WekaMLR.class.getName()).log(Level.SEVERE, null, ex);
+                    return Response.status(Response.Status.BAD_REQUEST).entity(ErrorReportFactory.badRequest("Error while gettting predictions.", ex.getMessage())).build();
                 }
-            });
+            }
 
             PredictionResponse response = new PredictionResponse();
             response.setPredictions(predictions);
