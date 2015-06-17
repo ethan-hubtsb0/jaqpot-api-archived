@@ -149,21 +149,6 @@ public class Scaling {
             ObjectInput in = new ObjectInputStream(bais);
             ScalingModel model = (ScalingModel) in.readObject();
 
-//            features.parallelStream().forEach(feature -> {
-//                Double max = model.getMaxValues().get(feature).doubleValue();
-//                Double min = model.getMinValues().get(feature).doubleValue();
-//
-//                request.getDataset().getDataEntry().stream().forEach(dataEntry -> {
-//                    Double value = Double.parseDouble(dataEntry.getValues().get(feature).toString());
-//                    if (!max.equals(min)) {
-//                        value = (value - min) / (max - min);
-//                    } else {
-//                        value = 0.5;
-//                    }
-//                    dataEntry.getValues().put(feature, value);
-//                });
-//            });
-
             List<Map<String, Object>> predictions = new ArrayList<>();
 
             request.getDataset().getDataEntry().stream().forEach(dataEntry -> {
@@ -175,20 +160,12 @@ public class Scaling {
                     if (!max.equals(min)) {
                         value = (value - min) / (max - min);
                     } else {
-                        value = 0.5;
+                        value = 1.0;
                     }
                     data.put("Leverage Scaled " + feature, value);
                 });
                 predictions.add(data);
             });
-//            List<Object> predictions = new ArrayList<>(request.getDataset()
-//                    .getDataEntry()
-//                    .stream()
-//                    .map(dataEntry -> {
-//                        return dataEntry.getValues().values();
-//                    })
-//                    .collect(Collectors.toList())
-//            );
             PredictionResponse response = new PredictionResponse();
             response.setPredictions(predictions);
 
