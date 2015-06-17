@@ -54,7 +54,7 @@ public class DataEntrySerializer extends JsonSerializer<DataEntry> {
         gen.writeObjectField("compound", value.getCompound());
         gen.writeObjectFieldStart("values");
         for (Entry<String, Object> entry : value.getValues().entrySet()) {
-            gen.writeNumberField(entry.getKey().replaceAll("\\.", "\\(DOT\\)"), Double.parseDouble(entry.getValue().toString()));
+            gen.writeObjectField(entry.getKey().replaceAll("\\.", "\\(DOT\\)"), entry.getValue());
         }
         gen.writeEndObject();
         gen.writeEndObject();
