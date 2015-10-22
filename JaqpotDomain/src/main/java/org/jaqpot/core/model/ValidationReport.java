@@ -30,6 +30,7 @@
 package org.jaqpot.core.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.Map;
 import javax.xml.bind.annotation.XmlRootElement;
 
 /**
@@ -48,8 +49,23 @@ public class ValidationReport extends JaqpotEntity {
         CLASSIFICATION
     }
 
-    private Double rSquared;
-    private Double rSquaredAdj;
-    private Double RMSE;
+    private Type type;
+    private Map<String, Object> calculations;
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    public Map<String, Object> getCalculations() {
+        return calculations;
+    }
+
+    public void setCalculations(Map<String, Object> calculations) {
+        this.calculations = calculations;
+    }
 
 }
