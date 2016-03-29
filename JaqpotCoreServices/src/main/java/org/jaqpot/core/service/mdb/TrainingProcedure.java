@@ -70,9 +70,9 @@ import org.jaqpot.core.service.annotations.Secure;
 import org.jaqpot.core.service.client.jpdi.JPDIClient;
 
 /**
- *
- * @author Pantelis Sopasakis
+ * 
  * @author Charalampos Chomenidis
+ * @author Pantelis Sopasakis
  *
  */
 @MessageDriven(activationConfig = {
