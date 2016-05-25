@@ -88,7 +88,7 @@ import org.jaqpot.core.service.client.jpdi.JPDIClient;
  */
 @MessageDriven(activationConfig = {
     @ActivationConfigProperty(propertyName = "destinationLookup",
-            propertyValue = "java:jboss/exported/jms/topic/validation-cross"),
+            propertyValue = "java:jboss/exported/jms/topic/validationCross"),
     @ActivationConfigProperty(propertyName = "destinationType",
             propertyValue = "javax.jms.Topic")
 })
