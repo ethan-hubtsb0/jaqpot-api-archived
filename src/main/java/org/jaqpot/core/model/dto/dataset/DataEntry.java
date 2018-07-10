@@ -44,16 +44,16 @@ import javax.xml.bind.annotation.XmlRootElement;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DataEntry {
 
-    Substance compound;
+    EntryId entryId;
 
     TreeMap<String, Object> values;
 
-    public Substance getCompound() {
-        return compound;
+    public EntryId getEntryId() {
+        return entryId;
     }
 
-    public void setCompound(Substance compound) {
-        this.compound = compound;
+    public void setEntryId(EntryId compound) {
+        this.entryId = compound;
     }
 
     public Map<String, Object> getValues() {
@@ -66,7 +66,7 @@ public class DataEntry {
 
     @Override
     public String toString() {
-        return "DataEntry{" + "compound=" + compound + ", values=" + values + '}';
+        return "DataEntry{" + "entryId=" + entryId + ", values=" + values + '}';
     }
 
 }
