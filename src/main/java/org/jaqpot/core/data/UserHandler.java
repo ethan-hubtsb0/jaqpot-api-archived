@@ -29,6 +29,10 @@
  */
 package org.jaqpot.core.data;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import javax.ejb.Stateless;
 import javax.inject.Inject;
 import org.jaqpot.core.annotations.MongoDB;
@@ -55,6 +59,43 @@ public class UserHandler extends AbstractHandler<User> {
     @Override
     protected JaqpotEntityManager getEntityManager() {
         return em;
+    }
+
+    public List<User> findAllWithPattern(Map<String, Object> searchFor) {
+        Map<String, Object> properties = new HashMap<>();
+        searchFor.keySet().forEach((key) -> {
+            Object pattern = ".*" + searchFor.get(key) + ".*";
+            properties.put(key, pattern);
+        });
+
+        List<String> fields = new ArrayList<>();
+        fields.add("_id");
+
+        return em.findAllWithReqexp(User.class, properties, fields, 0, Integer.MAX_VALUE);
+    }
+
+    public User getProfPic(String id) {
+        List<String> fields = new ArrayList<>();
+        fields.add("profilePic");
+        return em.find(User.class, id, fields);
+    }
+
+    public User getOccupation(String id) {
+        List<String> fields = new ArrayList<>();
+        fields.add("occupation");
+        return em.find(User.class, id, fields);
+    }
+
+    public User getOccupationAt(String id) {
+        List<String> fields = new ArrayList<>();
+        fields.add("occupationAt");
+        return em.find(User.class, id, fields);
+    }
+    
+    public User getName(String id) {
+        List<String> fields = new ArrayList<>();
+        fields.add("name");
+        return em.find(User.class, id, fields);
     }
 
 }
