@@ -32,10 +32,6 @@ public class CalculationService {
     @Inject
     private JMSContext jmsContext;
 
-    private Set<FeatureInfo> featureMap;
-
-    private Set<Dataset.DescriptorCategory> usedDescriptors;
-
     public Task initiatePreparation(Map<String, Object> options, String userName) throws JaqpotDocumentSizeExceededException {
         Task task = TaskFactory.queuedTask("Preparation on file: " + options.get("filename"),
                 "A preparation procedure will return a Dataset if completed successfully."
