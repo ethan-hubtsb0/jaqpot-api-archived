@@ -53,10 +53,10 @@ public class OrganizationBuilder implements EntityBuilder<Organization> {
         organization.setId(id);
     }
 
-    public OrganizationBuilder setOrganizationPic(String orgPic){
-        organization.setOrganizationPic(orgPic);
-        return this;
-    }
+//    public OrganizationBuilder setOrganizationPic(String orgPic){
+//        organization.setOrganizationPic(orgPic);
+//        return this;
+//    }
     
     @Override
     public Organization build() {
