@@ -34,6 +34,7 @@
  */
 package org.jaqpot.core.data;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,7 +69,10 @@ public class DiscussionHandler extends AbstractHandler<Discussion>  {
     public List<Discussion> findByEntityId(String entityId,Integer start, Integer max){
         Map<String , Object> properties = new HashMap();
         properties.put("onEntity", entityId);
-        return em.find(entityClass, properties, start, max);
+        List<String> descField = new ArrayList();
+        descField.add("meta.date");
+//        return em..find(entityClass, properties, start, max);
+        return em.findSortedDesc(Discussion.class, properties, start, max, descField);
     }
     
     
