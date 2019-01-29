@@ -34,12 +34,17 @@
  */
 package org.jaqpot.core.data;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import javax.ejb.Stateless;
 import javax.inject.Inject;
 import org.jaqpot.core.annotations.MongoDB;
 import org.jaqpot.core.db.entitymanager.JaqpotEntityManager;
 import org.jaqpot.core.model.Model;
 import org.jaqpot.core.model.Organization;
+import org.jaqpot.core.model.User;
 
 
 
@@ -62,6 +67,19 @@ public class OrganizationHandler extends AbstractHandler<Organization> {
     @Override
     protected JaqpotEntityManager getEntityManager() {
         return em;
+    }
+    
+    public List<Organization> findAllWithPattern(Map<String, Object> searchFor) {
+        Map<String, Object> properties = new HashMap<>();
+        searchFor.keySet().forEach((key) -> {
+            Object pattern = ".*" + searchFor.get(key) + ".*";
+            properties.put(key, pattern);
+        });
+
+        List<String> fields = new ArrayList<>();
+        fields.add("_id");
+
+        return em.findAllWithReqexp(Organization.class, properties, fields, 0, Integer.MAX_VALUE);
     }
     
 }
