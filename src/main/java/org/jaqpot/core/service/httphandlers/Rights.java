@@ -57,13 +57,31 @@ public class Rights {
         }
         return canWrite;
     }
-    
-    public Boolean canTrash(MetaInfo metaInfo, User user){
+
+    public Boolean canTrash(MetaInfo metaInfo, User user) {
         Boolean canTrash = false;
         if (metaInfo.getCreators().contains(user.getId())) {
             canTrash = true;
         }
         return canTrash;
+    }
+
+    public Boolean canView(MetaInfo mf, User user) {
+        Boolean canView = false;
+        if (mf.getCreators() != null && mf.getCreators().contains(user.getId())) {
+            canView = true;
+        }
+        if (mf.getRead() != null) {
+            if (mf.getRead().contains("Jaqpot")) {
+                canView = true;
+            }
+            for (String org : user.getOrganizations()) {
+                if (mf.getRead().contains(org)) {
+                    canView = true;
+                }
+            }
+        }
+        return canView;
     }
 
 }
