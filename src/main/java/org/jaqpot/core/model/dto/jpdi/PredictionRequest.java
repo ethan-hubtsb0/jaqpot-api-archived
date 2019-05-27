@@ -42,6 +42,7 @@ public class PredictionRequest {
     Dataset dataset;
     Object rawModel;
     Object additionalInfo;
+    float[][] doaMatrix;
 
     public Dataset getDataset() {
         return dataset;
@@ -67,4 +68,12 @@ public class PredictionRequest {
         this.additionalInfo = additionalInfo;
     }
 
+    public float[][] getDoaMatrix() {
+        return doaMatrix;
+    }
+
+    public void setDoaMatrix(float[][] doaMatrix) {
+        this.doaMatrix = doaMatrix;
+    }
+    
 }
