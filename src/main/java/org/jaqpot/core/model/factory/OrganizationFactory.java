@@ -34,8 +34,8 @@
  */
 package org.jaqpot.core.model.factory;
 
-import org.jaqpot.core.model.Organization;
 import org.jaqpot.core.model.builder.OrganizationBuilder;
+import xyz.euclia.euclia.accounts.client.models.Organization;
 
 /**
  *
